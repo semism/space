@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.add('js');</script>
     <title>Haris Potri</title>
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -17,6 +18,11 @@
     <meta name="keywords" content="harispotri, Haris Potri, Haris, Potri">
     
     <style>
+        /* Controls that only work with JavaScript are hidden when it is off. */
+        html:not(.js) .needs-js {
+            display: none;
+        }
+
         body {
             max-width: 42rem;
             margin: 0 auto;
@@ -185,7 +191,7 @@
 <body>
 
 <div id="buttons">
-    <div>
+    <div class="needs-js">
     <button id="incrFontButton">zmadhoe</button>
     <button id="decrFontButton">zvogloe</button>
     <script>
@@ -208,7 +214,7 @@
     </div>
 
     <div>
-    <select id="theme" aria-label="bonu maler">
+    <select id="theme" class="needs-js" aria-label="bonu maler">
         <option value="" selected disabled hidden>bonu maler</option>
         <option value="0">e bardh</option>
         <option value="1">krem</option>
@@ -257,11 +263,15 @@
             root.dataset.scheme = theme.scheme;
         }, true);
     </script>
-    <select id="download" aria-label="vidhe">
+    <select id="download" class="needs-js" aria-label="vidhe">
         <option value="" selected disabled hidden>vidhe</option>
         <option value="epub">.epub</option>
         <option value="html">.html</option>
     </select>
+    <noscript>
+        <a href="haris_potri.epub" download="haris_potri.epub">vidhe .epub</a>
+        <a href="index.html" download="haris_potri.html">vidhe .html</a>
+    </noscript>
     <script>
         const downloads = {
             epub: { href: 'haris_potri.epub', name: 'haris_potri.epub' },
@@ -297,7 +307,7 @@
 </nav>
 
 
-<nav class="chapter-nav" aria-label="kapitulli para / qetër">
+<nav class="chapter-nav needs-js" aria-label="kapitulli para / qetër">
     <a class="prev-chapter">← kapitulli para</a>
     <a class="next-chapter">kapitulli qetër →</a>
 </nav>
@@ -1020,7 +1030,7 @@ Rrezet e diellit e projektaun hijen e fjetave t&#39;pegasit mbaj gurin e kullës
 
 </main>
 
-<nav class="chapter-nav" aria-label="kapitulli para / qetër">
+<nav class="chapter-nav needs-js" aria-label="kapitulli para / qetër">
     <a class="prev-chapter">← kapitulli para</a>
     <a class="next-chapter">kapitulli qetër →</a>
 </nav>
