@@ -3,181 +3,306 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Haris Potri</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="manifest" href="site.webmanifest">
     
     <meta name="description" content="Hogvorca osht e jona">
-    <meta name="author" content="Haris Potri">
+    <meta name="author" content="Bashçatdit Kmmbrdhajf">
     <meta name="robots" content="index, follow">
     <meta name="keywords" content="harispotri, Haris Potri, Haris, Potri">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
-        rel="stylesheet">
     <style>
         body {
-            padding-left: 5%;
-            padding-right: 15%;
+            max-width: 42rem;
+            margin: 0 auto;
+            padding: 1rem;
             font-family: Georgia, Garamond, 'EB Garamond', serif;
             font-size: 14pt;
         }
 
+        #book {
+            font-size: 14pt;
+        }
+
         #buttons {
-            position: relative;
-            bottom: 5px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            grid-template-areas: "size home menus";
+            align-items: center;
+            gap: 8px;
             font-size: medium;
         }
 
-        #buttons button {
-            min-width: 100px;
-            min-height: 40px;
+        #buttons > div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
         }
 
-        #chapters button {
-            min-width: 30px;
-            min-height: 30px;
+        #buttons > div:first-child {
+            grid-area: size;
         }
 
-        button {
-            margin: 3px;
-            cursor: pointer;
-            background-color: beige;
-            border-bottom: 3px solid gray;
-            border-left: 3px solid gray;
-            border-right: 1px solid blanchedalmond;
-            border-top: 1px solid blanchedalmond;
-            color: black;
-            font-family: Arial, Helvetica, sans-serif;
-            font-weight: bolder;
-            border-top-right-radius: 4px;
+        #buttons > #home {
+            grid-area: home;
+            flex-direction: row;
+            gap: 1em;
         }
-        button:hover {
-            background-color: aquamarine;
+
+        #buttons > div:last-child {
+            grid-area: menus;
+            align-items: flex-end;
+        }
+
+        /* Too narrow for three columns: the links get their own row above the two stacks. */
+        @media (max-width: 480px) {
+            #buttons {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "home home"
+                    "size menus";
+            }
+
+            #buttons > #home {
+                justify-self: center;
+            }
+        }
+
+        .chapter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5em 1em;
+            margin: 2em 0;
+        }
+
+        .next-chapter {
+            margin-left: auto;
+        }
+
+        #sub p {
+            margin-top: 0.25em;
+        }
+
+        #sub small {
+            font-size: 0.75em;
+        }
+
+        #sub label {
+            display: block;
+            margin-bottom: 0.5em;
+        }
+
+        #book h2 {
+            font-size: 1.17em;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        @media (pointer: coarse) {
+            button,
+            select,
+            input {
+                min-height: 44px;
+                font-size: 16px;
+            }
+
+            #chapters a {
+                display: inline-block;
+                min-width: 44px;
+                min-height: 44px;
+                line-height: 44px;
+                text-align: center;
+            }
+
+            .chapter-nav a {
+                padding: 12px 0;
+            }
+        }
+
+        :root {
+            --accent: #00648f;
+            --current: #9a4c00;
+        }
+
+        .accent {
+            color: var(--accent);
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
                 color-scheme: dark;
+                --accent: #47caff;
+                --current: #ffa94d;
             }
         }
 
-        @media only screen and (max-device-width: 650px) {
-            button {
-                min-width: 200px;
-                min-height: 80px;
-                font-size: larger;
-            }
+        :root[data-scheme="light"] {
+            --accent: #00648f;
+            --current: #9a4c00;
+        }
+
+        :root[data-scheme="dark"] {
+            --accent: #47caff;
+            --current: #ffa94d;
+        }
+
+        /* Every number keeps room for the brackets, so marking the current one doesn't shift the row. */
+        #chapters a::before,
+        #chapters a::after {
+            display: inline-block;
+            visibility: hidden;
+        }
+
+        #chapters a::before {
+            content: "[";
+        }
+
+        #chapters a::after {
+            content: "]";
+        }
+
+        #chapters a[aria-current] {
+            color: var(--current);
+            text-decoration: none;
+        }
+
+        #chapters a[aria-current]::before,
+        #chapters a[aria-current]::after {
+            visibility: visible;
         }
     </style>
 </head>
 
-<div id="buttons">
-    <a href="../index.html"><button>shpaj 🏠</button></a>
+<body>
 
-    <button id="incrFontButton">zmadhoj shkronjat ➕</button>
-    <button id="decrFontButton">zvogloj shkronjat ➖</button>
+<div id="buttons">
+    <div>
+    <button id="incrFontButton">zmadhoe</button>
+    <button id="decrFontButton">zvogloe</button>
     <script>
         let fontSize = 14;
         document.getElementById('incrFontButton').addEventListener('click', () => {
-            fontSize += 2;
-            document.body.style.fontSize = fontSize + 'pt';
+            fontSize = Math.min(32, fontSize + 2);
+            document.getElementById('book').style.fontSize = fontSize + 'pt';
         });
         document.getElementById('decrFontButton').addEventListener('click', () => {
-            fontSize -= 2;
-            document.body.style.fontSize = fontSize + 'pt';
+            fontSize = Math.max(8, fontSize - 2);
+            document.getElementById('book').style.fontSize = fontSize + 'pt';
         });
     </script>
 
-    <button id="darkModeToggle">bonu maler 🎨</button>
+    </div>
+
+    <div id="home">
+        <a href="../index.html">_semism_</a>
+        <a href="https://shqipollog.com/">shqipollog</a>
+    </div>
+
+    <div>
+    <select id="theme" aria-label="bonu maler">
+        <option value="" selected disabled hidden>bonu maler</option>
+        <option value="0">e bardh</option>
+        <option value="1">krem</option>
+        <option value="2">e hint</option>
+        <option value="3">teget</option>
+        <option value="4">e zez</option>
+    </select>
     <script>
-            
-        const themes = {
-          0: { background: '#fdf6e3', color: '#333' },
-          1: { background: '#f4ecd8', color: '#5b4636' },
-          2: { background: '#e0e0e0', color: '#222' },
-          3: { background: '#1e1e1e', color: '#eee' }
-        };
-        const button = document.getElementById('darkModeToggle');
-        let darkMode = false;
-        let themeId = -1;
-
-        button.addEventListener('click', () => {
-            darkMode = !darkMode;
-            themeId++;
-            if(themeId == 4) themeId = 0;
-            const root = document.querySelector(':root');
-
-            // set css variable
-            root.style.setProperty('color', themes[themeId].color);
-            root.style.setProperty('background', themes[themeId].background);
-            //root.style.setProperty('color-scheme', darkMode ? 'light' : 'dark');
-        });
-    </script>      
-    <a href="haris_potri.epub" download="haris_potri.epub"><button>vidhe (.epub)</button></a>
-
-</div>
-
-<div id="chapters">
-    Kapitujt ~
-    <a href="#ch01"><button>1</button></a>
-    <a href="#ch02"><button>2</button></a>
-    <a href="#ch03"><button>3</button></a>
-    <a href="#ch04"><button>4</button></a>
-    <a href="#ch05"><button>5</button></a>
-    <a href="#ch06"><button>6</button></a>
-    <a href="#ch07"><button>7</button></a>
-    <a href="#ch08"><button>8</button></a>
-    <a href="#ch09"><button>9</button></a>
-    <a href="#ch10"><button>10</button></a>
-    <a href="#ch11"><button>11</button></a>
-    <a href="#ch12"><button>12</button></a>
-    ~
-</div>
-
-<div id="sub">
-
-    <form id="email-form" action="https://formspree.io/f/mzzvlywg" method="POST">
-        Tët kallxoj kur t'dale kapitull i ri?
-        <input type="text" name="email" placeholder="shkruje emailin" required
-            oninvalid="this.setCustomValidity('shkruje si njer')" oninput="this.setCustomValidity('')">
-        <button type="submit">Kallxom</button>
-        <span id="success-message" style="display: none;"> U tha, u bo 👍</span>
-    </form>
-
-    <script>
-        const form = document.getElementById('email-form');
-        const successMessage = document.getElementById('success-message');
-
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            const formData = new FormData(form);
-
-            fetch('https://formspree.io/f/mzzvlywg', {
-                method: 'POST',
-                body: formData,
-                headers: { 'Accept': 'application/json' }
-            }).then(response => {
-                if (response.ok) {
-                    form.reset();
-                    successMessage.style.display = 'inline';
-                } else {
-                    alert('Error ' + response.status + ': Thuma emailin nvesh kur tshajfna.');
-                }
-            }).catch(error => {
-                alert('Error: ' + error.message);
+        // Runs action(value) when an option is picked from the open list.
+        // With keepChoice the picked option stays shown; otherwise the label comes back.
+        // Arrow or letter keys on a closed select also change its value in some browsers; those are undone.
+        function onPick(select, action, keepChoice = false) {
+            let typed = false;
+            let shown = select.value;
+            select.addEventListener('keydown', (e) => {
+                if (['Enter', ' ', 'Tab', 'Escape'].includes(e.key)) return;
+                typed = true;
+                setTimeout(() => typed = false);
             });
+            select.addEventListener('change', () => {
+                const value = select.value;
+                if (typed) {
+                    select.value = shown;
+                    return;
+                }
+                select.value = keepChoice ? value : '';
+                shown = select.value;
+                action(value);
+            });
+        }
+
+        // Until one is picked, the page uses the browser's own light or dark colors.
+        const themes = [
+            { background: '#ffffff', color: '#000000', scheme: 'light' },
+            { background: '#fdf6e3', color: '#333', scheme: 'light' },
+            { background: '#e0e0e0', color: '#222', scheme: 'light' },
+            { background: '#1c1b22', color: '#fbfbfe', scheme: 'dark' },
+            { background: '#1e1e1e', color: '#eee', scheme: 'dark' }
+        ];
+        onPick(document.getElementById('theme'), (value) => {
+            const theme = themes[value];
+            const root = document.documentElement;
+            root.style.color = theme.color;
+            root.style.background = theme.background;
+            root.style.colorScheme = theme.scheme;
+            root.dataset.scheme = theme.scheme;
+        }, true);
+    </script>
+    <select id="download" aria-label="vidhe">
+        <option value="" selected disabled hidden>vidhe</option>
+        <option value="epub">.epub</option>
+        <option value="html">.html</option>
+    </select>
+    <script>
+        const downloads = {
+            epub: { href: 'haris_potri.epub', name: 'haris_potri.epub' },
+            html: { href: 'index.html', name: 'haris_potri.html' }
+        };
+        onPick(document.getElementById('download'), (value) => {
+            const file = downloads[value];
+            const link = document.createElement('a');
+            link.href = file.href;
+            link.download = file.name;
+            link.click();
         });
     </script>
+    </div>
+
 </div>
 
-<body>
+<nav id="chapters" class="center" aria-label="Kapitujt">
+    Kapitujt ~
+    <a href="#ch01">1</a>
+    <a href="#ch02">2</a>
+    <a href="#ch03">3</a>
+    <a href="#ch04">4</a>
+    <a href="#ch05">5</a>
+    <a href="#ch06">6</a>
+    <a href="#ch07">7</a>
+    <a href="#ch08">8</a>
+    <a href="#ch09">9</a>
+    <a href="#ch10">10</a>
+    <a href="#ch11">11</a>
+    <a href="#ch12">12</a>
+    ~
+</nav>
 
 
+<nav class="chapter-nav" aria-label="kapitulli para / qetër">
+    <a class="prev-chapter">← kapitulli para</a>
+    <a class="next-chapter">kapitulli qetër →</a>
+</nav>
+
+<main id="book">
     <h1>
         Haris Potri
     </h1>
@@ -185,8 +310,8 @@
         Ni gjal i vëjl jetajm n'gurbet, ni dit e kupton se o pak ma i veçant se jetajmt qer.
         Shtrigat e ditës, dhampirat e natës, veç disa nga historitë e Hogvorcës.
     </p>
-    <h1 id="ch01"><span style="color: rgb(71, 202, 255);">Kapitulli i parë</span></h1>
-    <h3 class="ql-align-center"><strong>Kishte ondrra Harisi</strong></h3>
+    <h1 id="ch01"><span class="accent">Kapitulli i parë</span></h1>
+    <h2 class="center"><strong>Kishte ondrra Harisi</strong></h2>
     <p>Para shom vjetve, te ni kataund i vogël t’Lodrës Ingllondit, jetonte ni familje gurbetçarësh. Avdilvernoni me
         gruen kishin vetëm ni gjal, Dudlin. Kurse Harisi vëjl ishte gjali vllajt Avdilvernonit. Mbasi Harisi kishte en 5
         vllazën qer, nona en baba e kishin dhon te majnxha (çashtau ka kon n’vakët t’moçëm). Mapa majnxha pareli njer,
@@ -205,9 +330,9 @@
         ose ma e keçja, kongët e Getinjos xhi ta thinte të ja lëshau 24/7. Ama en vetmia e vrette ndër shkall. I shkreti
         s’e kishte ni njer xhi e donte, asni shok, as non, as bab. Harisi jetajm nuk dinte se dë vajnte dita, de
         fluturonte me rab.</p>
-    <h3>&nbsp;</h3>
-    <h1 id="ch02"><span style="color: rgb(71, 202, 255);">Kapitulli i dytë</span></h1>
-    <h3 class="ql-align-center"><strong>Fluturon… fluturon Harisi</strong></h3>
+    <p><br></p>
+    <h1 id="ch02"><span class="accent">Kapitulli i dytë</span></h1>
+    <h2 class="center"><strong>Fluturon… fluturon Harisi</strong></h2>
     <p>Ishte ni mëngjes si secalli mëngjes qetër për Harisin (tpaktën ai mendonte çashtau). U ngrojt para kitve, i veshi
         ni par pantulle pi komplet 2 parve xhi i posedonte, ni majc Levi’s pi fallci xhi i vajnte Dudlit e vogël, shkoj
         e lajti ftajrën, mapa hini n’kuzhin e vu tomlin tzihet si i kish thon Avdilvernonajca, se përndryshe de dixhte
@@ -231,8 +356,8 @@
         tha Harisit “Hip en lidhe kaishin!”.</p>
     <p>-Ku ina të shku? – pajti Harisi mbasi e msheli derën.</p>
     <p>– N’Hogvorc gjal, agje ku najsën kit – Rahimi e kalli rabën i dha zo Metallikës, ene u zhdukën n’horizont.</p>
-    <h1 id="ch03"><span style="color: rgb(71, 202, 255);">Kapitulli i tretë</span></h1>
-    <h3 class="ql-align-center"><strong>Hogvorca</strong></h3>
+    <h1 id="ch03"><span class="accent">Kapitulli i tretë</span></h1>
+    <h2 class="center"><strong>Hogvorca</strong></h2>
     <p>N’malsi t’Sharrit, ni rrugic e ngusht pylli shpjerr në ni fshat t’vogël e t’harraum. Hogvorca çe 10 vitet e
         fundit zyrtarisht&nbsp;u llogaritte fshat i braktisët. Nën ndikim t’faktorve tndryshëm, banorët Hogvorcës
         gradualisht ishin shpërngul n’qytet. Ndër ato faktor bojshin pjes shkaqe t’zakonshme si: mungesa e rrugës për
@@ -287,9 +412,9 @@
         derët kryesore, Rahimi najsi t’hece për mbrenda, i hapi krahët, u kthaj ka Harisi xhi i vajnte përmbas, en tu
         vazhdau t’hece kaeprapa tha:</p>
     <p>– Majrseerdhe në Institutin për Magji dhe Arte Magjistare të Hogvorcës Haris.</p>
-    <h1 id="ch04"><span style="color: rgb(71, 202, 255);">Kapitulli i katërt</span></h1>
-    <h3 class="ql-align-center"><strong>Haris “Shema” Potri</strong></h3>
-    <p class="ql-align-center"><strong>&nbsp;</strong></p>
+    <h1 id="ch04"><span class="accent">Kapitulli i katërt</span></h1>
+    <h2 class="center"><strong>Haris “Shema” Potri</strong></h2>
+    <p class="center"><strong>&nbsp;</strong></p>
     <p><strong>&nbsp;</strong>Përderisa Rahimi i soste punët administrative për regjistrimin e Harisit n’Institut,
         Harisi xhet mundsaj për t’u njoftau me disa nga nxonsit qer t’Hogvorcës.</p>
     <p>Hirmonja me Rronin ishin t’parët xhi ju afraun t’i folin.</p>
@@ -335,9 +460,9 @@
         arsyja se pse taj ina detyrau tt mçefim nAngli. Taj ije caulla xhi mbijetoi Haris, përçat tnjef kit Hogvorca,
         përçat o i njofshëm Haris Potri. Shko xhije Ronin shtaj tt kallxoje ku e kini odën, en berr fli ma herët, nesër
         kie dit tmadhe.</p>
-    <h3>&nbsp;</h3>
-    <h1 id="ch05"><span style="color: rgb(71, 202, 255);">Kapitulli i pestë</span></h1>
-    <h3 class="ql-align-center"><strong>Bajrami i shtrigave&nbsp;dhe Gjyshi i Vitit të Ri</strong></h3>
+    <p><br></p>
+    <h1 id="ch05"><span class="accent">Kapitulli i pestë</span></h1>
+    <h2 class="center"><strong>Bajrami i shtrigave&nbsp;dhe Gjyshi i Vitit të Ri</strong></h2>
     <p>Fundvjeshta n’Hogvorc kishte ni lloj frajme unike, kit magjistarët e vëjl u bojshin hazër për festat e fundvitit.
         N’oborr t’institutit ndriçojshin llomba guri me plot ngjyra.</p>
     <p>Javën e kalaume n’klas, n’orën e londës Bazat e Artit të Ndriçimit Magjik, Harisi kishte msau si ti boje
@@ -406,8 +531,8 @@
     <p>–Hajdi caulla, linja lojën se 12 sahati, shtaj dë fugim ashtau petarda me xixa n’hava xhi plasin me boja.</p>
     <p>Kur u bo 12 fiks dolën kit n’ballkon t’festojn, qielli u mbush kit drita. Kjo ishte jera e par xhi Harisi e
         festonte Vitin e Ri, Harisi e përfundoi vitin ma t’majr xhi e kish kalau n’jet.</p>
-    <h1 id="ch06"><span style="color: rgb(71, 202, 255);">Kapitulli i gjashtë</span></h1>
-    <h3 class="ql-align-center"><strong>Gjuri Fillozofik</strong></h3>
+    <h1 id="ch06"><span class="accent">Kapitulli i gjashtë</span></h1>
+    <h2 class="center"><strong>Gjuri Fillozofik</strong></h2>
     <p>Mbaj malet e Hogvorcës agon ni dit pranvere. N’oborrin e insitutit ni fllad i lehtë sabahi e than vesën e barit.
         Roni me Harisin me fletore napër dur, ngarendin mbaj kockat e lomës. Jon 5 minuta von për te ora e Minkës.</p>
     <p>Harisi e çelën derën e klasës, kit nxonsit përfshirë ene maca mbaj bonkës profesoreshës, e kthin krajën ka dera,
@@ -486,8 +611,8 @@
     <p><br></p>
     <p>Mbas 2 orve, çirija u fajk, loja u sos, a Hirmonja at nat nuk e pa Sinonin t’dale pi kasollës.</p>
     <p><br></p>
-    <h1 id="ch07"><span style="color: rgb(71, 202, 255);">Kapitulli i shtatë</span></h1>
-    <h3 class="ql-align-center">Mbrojtja kundër munxhiave t’zeza</h3>
+    <h1 id="ch07"><span class="accent">Kapitulli i shtatë</span></h1>
+    <h2 class="center"><strong>Mbrojtja kundër munxhiave t’zeza</strong></h2>
     <p>Sinon Najpi ish ni tip i vronët, njer se kish pa të çesh. Pak n’mosh e tejet i nalt, linte ni far mbrese se o
         njer xhi e vlerson respektin en qetsinë. Si çdo profesor Shtuli xhi i ka ndrrau jetë berberi, floket i pat
         tgjata deri pak ndër mjekër. Megjithatë, perkundër kolegve mugllenj të universitetit xhi o as i evropes as
@@ -519,8 +644,8 @@
         kish vazhdau t’raje i vronët sot e ksaj dite. Nxonsit en kolegët e respektojshin, po ene ju frajgshin. E kish
         pranau Sinoni kët si pjes e jëtes përditshme, e kish përvetsau, bile e kish ushqejt se i pëlqente fakti xhi
         njerzit e lishin rahat en ju shmangshin muhabetit.</p>
-    <h1 id="ch08"><span style="color: rgb(71, 202, 255);">Kapitulli i tetë</span></h1>
-    <h3 class="ql-align-center"><strong>Gjuri Filozofik 2</strong></h3>
+    <h1 id="ch08"><span class="accent">Kapitulli i tetë</span></h1>
+    <h2 class="center"><strong>Gjuri Filozofik 2</strong></h2>
     <p>Dritë e zbehtë e diellit i kapi pikat e fundit e shajvit t’natës. Jehonën e zbeht t’ezonit t’par t’ditës e
         përcajllshin do hapa t’ngadalshme, vizatojshin gjurm t’shtajshta n’baltën e zhvillaume gjat shajvit. Silhueta e
         figurës kërcënuese ishte e paqart për shkak tmjegllës t’dendët xhi kish rra mbaj Hogvorc. T’vetmet veçori xhi u
@@ -594,17 +719,17 @@
         jon t’lidhta kto pun.”</p>
     <p>“Sinonin e pam tu shku te kasollja Kainit, ene s’e pash natën t’kthehet prap mo.” Hirmonja e ngrojti zonin “Jon
         tu bashkpunau kit!”.</p>
-    <h1 id="ch09"><span style="color: rgb(71, 202, 255);">Kapitulli i nëntë</span></h1>
-    <h3><strong>Pa sos… de sosi vet</strong></h3>
-    <p>“<em>Then no matter where you are, in a crowded restaurant or on some desolate street or even in the comforts of
+    <h1 id="ch09"><span class="accent">Kapitulli i nëntë</span></h1>
+    <h2 class="center"><strong>Pa sos… de sosi vet</strong></h2>
+    <p lang="en">“<em>Then no matter where you are, in a crowded restaurant or on some desolate street or even in the comforts of
             your own home, you’ll watch yourself dismantle every assurance you ever lived by. You’ll stand aside as a
             great complexity intrudes, tearing apart, piece by piece, all of your carefully conceived denials, whether
             deliberate or unconscious. And then for better or worse you’ll turn, unable to resist, though try to resist
             you still will, fighting with everything you’ve got not to face the thing you most dread, what is now, what
             will be, what has always come before, the creature you truly are, the creature we all are, buried in the
-            nameless black of a name.</em>” ―&nbsp;<strong>Mark Z. Danielewski,&nbsp;</strong><a
+            nameless black of a name.</em>” ―&nbsp;<strong>Mark Z. Danielewski,</strong> <a
             href="https://en.wikipedia.org/wiki/House_of_Leaves" target="_blank"
-            style="color: rgb(71, 202, 255); ">&nbsp;House</a>&nbsp;of Leaves</p>
+            class="accent">House of Leaves</a></p>
     <p><br></p>
     <p><br></p>
     <p>Mbromje e vronët Tetori, shajvi i rond xhi bie mbaj Hogvorc ja ze frajmën traullit. Kullojn ollukat e institutit,
@@ -637,7 +762,7 @@
     <p>Kali e kishte rond t’manovroje nëpër balt en hupte shpejtsi. Kushdo, xhido… xhi ishte tu i ngarend, ishte tu e
         mshel distancën.</p>
     <p>Harisi e çiti thauprën ja drejtoj entitetit… “Avada…” thaupra zu n’deg, i rra pi dore “…avradin!”</p>
-    <p class="ql-align-center"><strong>. . . _ _ _ . . .</strong></p>
+    <p class="center"><strong>. . . _ _ _ . . .</strong></p>
     <p>Ajri vazhdon t’fishklloje, patkojnt, ulurajma, piskllajma, enititeti, shajvi, drunat, kali, feneri, kodra, terr.
         Afrohet, piskllon, afrohet, zoni i vajn ma ngat e ma ngat. Piskllon… ni britm e keçe, en at periodike. Pak si
         shom periodike, si me kon nauk e kot, si me i sos deni pun. “Ekolokacion!” Harisit ju kthaj filmi, msimi u
@@ -657,7 +782,7 @@
         sajt, “mo fli”. Zoni shajvit.</p>
     <p><br></p>
     <p>Zoni patkonjve?</p>
-    <p class="ql-align-center"><strong>. . . _ _ _ . . .</strong></p>
+    <p class="center"><strong>. . . _ _ _ . . .</strong></p>
     <p>Drit, mbas agimit, larg kodres, rrafsh, fusha. Harisi i çeli sojt, e pa bishtin e Zikit. Shajvi ishte ndal.
         Rahimi e mbante Zikin per kapistalli. “Lalo lalo xhi o kjo ermofsh, mçelbi kit.”</p>
     <p>“Mfal me lalen, gjith ajo akci plus grosha pi n’dark, problem..”</p>
@@ -671,10 +796,9 @@
     <p><br></p>
     <p>Rahimi e lidhi Zikin para burektores par xhi e pa n’fillim t’qytetit. “Tre bureka, ene ni tost pa sos.”</p>
     <p><br></p>
-    <h1 id="ch10"><span style="color: rgb(71, 202, 255); --darkreader-inline-color: #4bcbff;">
-            Kapitulli i dhjetë</span></h1>
-    <h2>Pllaumi dajxhës</h2>
-    <p><em>Choice is an illusion created between those with power and those without</em>&nbsp;– Merovingian</p>
+    <h1 id="ch10"><span class="accent">Kapitulli i dhjetë</span></h1>
+    <h2 class="center"><strong>Pllaumi dajxhës</strong></h2>
+    <p lang="en"><em>Choice is an illusion created between those with power and those without</em>&nbsp;– Merovingian</p>
     <p>Shehri askërkujna, Dikur ni cop pazari i përbashkët për vendbanimet përreth. Sot, ni qytet kaotik, ni gjep
         kulture, i gerditshëm, i çuditshëm, i xhall, i lodhshëm. Për dikond burg, për dikond identitet, për dikon tu
         dija. Shehrit sot i kish çesh dielli mbas gjith ati shajvi.</p>
@@ -717,10 +841,9 @@
         t’dirigjaum pi juve, ndër hijen tuj. Falemnderit xhi ma kini mundsau. Nuk ua pranoj. Me respekt, dajxho, ngatma
         thauprën t’lutem”</p>
 
-    <h1 id="ch11"><span style="color: rgb(71, 202, 255); --darkreader-inline-color: #4bcbff;">
-            Kapitulli i njëmbëdhjetë</span></h1>
-    <h2>Xharpnij, shipe e zindana: Kqyre hutin!</h2>
-    <p><em>I will come down on this hospital like the Hammer of Thor. The thunder of my
+    <h1 id="ch11"><span class="accent">Kapitulli i njëmbëdhjetë</span></h1>
+    <h2 class="center"><strong>Xharpnij, shipe e zindana: Kqyre hutin!</strong></h2>
+    <p lang="en"><em>I will come down on this hospital like the Hammer of Thor. The thunder of my
             vengeance will echo through these corridors like the gust of a thousand
             winds!</em>&nbsp;<em>–&nbsp;</em>Dennis Reynolds</p>
     <p><em>Në pranëverën e vonë, asnjë trëndafil më nuk çel!</em>&nbsp;– Ramadan Krasniqi</p>
@@ -847,10 +970,10 @@
         mjegllave.</p>
     <p>Hirmonja i fshojti lotët. I mallkoj qiejt. “Frajma t’koft helm i xharpnit zi. Oxhak katroni tu boft gusha e zez.
         Sinon Najpi, dreç i ndër-traullit. T’thafshin çiçet, t’rrmofshin për s’xhalli!”</p>
-        
-        <h1 id="ch12"><span style="color: rgb(71, 202, 255);">Kapitulli i dymbëdhjetë</span></h1>
-<h2>Zindani i Idrizit</h2>
-<p><em>&quot;Oh, Yugi-boy… I can see everything in your mind. Your hopes, your dreams, even your fears. And what you fear most right now… is me!&quot;</em> - Maximillion Pegasus</p>
+
+    <h1 id="ch12"><span class="accent">Kapitulli i dymbëdhjetë</span></h1>
+    <h2 class="center"><strong>Zindani i Idrizit</strong></h2>
+<p lang="en"><em>&quot;Oh, Yugi-boy… I can see everything in your mind. Your hopes, your dreams, even your fears. And what you fear most right now… is me!&quot;</em> - Maximillion Pegasus</p>
 <p>&quot;<em>Ça di ti për burgun?</em>&quot; - Cleviano Serbiano</p>
 <p>Ndër kullën e Titos,  ni bunker mbrenda malit, i akomodon rreth 400 t&#39;burgosët. I ndërtaum n&#39;kohën e komunizmit si bunker anti-magjik, sot e mba titullin &quot;Shtëpija e ndëshkimit magjik - 19 Prilli&quot;. Pi kur u ndërtau, u pa qart se u ndërtau si burg, a llafi bunker ish kon thjesht ni fasadë xhi Ministria e Magjisë ja kish vu projektit. &quot;Zindoni i Idrizit&quot;, si e qujn sot e ksaj dite populli, o i vetmi burg n&#39;rajon i pajisët me lidhnoje zambaki. Teoretikisht, nuk ekziston munxhi xhi mund t&#39;ndryshohet, t&#39;formohet as t&#39;fshohet mbrenda lidhnojes, as munxhi xhi mund ta zgidhe ni lidhnoj zambaki pi jasht. Kit munxhijat aktive n&#39;momentin e lidhjes nojës jesën t&#39;ngrome n&#39;koh ene vazhdojn pafund.</p>
 <p>Idriz Jova, drejtori ene puntori i vetëm i burgit, o tu da letra huti nëpër qeli. Ko o njo ndër pak detyra xhi i ka. Për mirëmbajtjen, ene shumicën e procedurave kujdesen munxhijat e vume para lidhnojës. Secëllin proces t&#39;paparapam para lidhnojës ose e bon Idrizi ose s&#39;bohet hiç. Si xhuxh tethte tre vjeçar, Idrizi ka vakët ene pesdhajt vjet për t&#39;dal n&#39;penzi. </p>
@@ -895,21 +1018,104 @@ Rrezet e diellit e projektaun hijen e fjetave t&#39;pegasit mbaj gurin e kullës
     &quot;Dët kallxoj ma tiqe&quot; tha Hirmonja.
     <br/>&quot;Nauk nauk, Hikmetes isha tu i fol.&quot; Roni u dhaj tu çesh, ene e hongër brillin ka ftajra. &quot;Zgebsh.&quot; ene asaj ju çesh po e mbajti vitin.</p>
 
+</main>
 
-</body>
+<nav class="chapter-nav" aria-label="kapitulli para / qetër">
+    <a class="prev-chapter">← kapitulli para</a>
+    <a class="next-chapter">kapitulli qetër →</a>
+</nav>
 
-<footer>
-    <button id="scrollToTop">
-        hip termo 🔝
-    </button>
+<div id="sub" class="center">
+
+    <form id="email-form" action="https://formspree.io/f/mzzvlywg" method="POST">
+        <label for="email">kur dë dale kapitull i ri?</label>
+        <input type="email" id="email" name="email" placeholder="shkruje emailin tt kallxoj" required
+            oninvalid="this.setCustomValidity('shkruje si njer')" oninput="this.setCustomValidity('')">
+        <button type="submit">kallxom</button>
+        <span id="success-message" role="status" style="display: none;"> U tha, u bo</span>
+    </form>
+    <p><small><em>(emaili s'përdoret për asnise qetër)</em></small></p>
 
     <script>
-        document.getElementById('scrollToTop').addEventListener('click', () => {
-            document.documentElement.scrollIntoView({
-                behavior: 'smooth'
+        const form = document.getElementById('email-form');
+        const successMessage = document.getElementById('success-message');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            fetch('https://formspree.io/f/mzzvlywg', {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    form.reset();
+                    successMessage.style.display = 'inline';
+                } else {
+                    alert('Error ' + response.status + ': Thuma emailin nvesh kur tshajfna.');
+                }
+            }).catch(error => {
+                alert('Error: ' + error.message);
             });
         });
     </script>
+</div>
+
+<script>
+    // Each <h1 id="chNN"> starts a chapter; only the chapter named in the URL hash is shown.
+    // The title and blurb before chapter 1 are shown with chapter 1.
+    const book = document.getElementById('book');
+    const chapters = [];
+    const intro = [];
+    let section = null;
+    for (const node of [...book.childNodes]) {
+        if (node.nodeType === 1 && node.tagName === 'H1' && /^ch\d+$/.test(node.id)) {
+            section = document.createElement('section');
+            section.dataset.ch = node.id;
+            chapters.push(section);
+            node.before(section);
+        }
+        if (section) section.append(node); else intro.push(node);
+    }
+    chapters[0].prepend(...intro);
+
+    const prevLinks = document.querySelectorAll('.prev-chapter');
+    const nextLinks = document.querySelectorAll('.next-chapter');
+
+    function showChapter() {
+        let i = chapters.findIndex(c => '#' + c.dataset.ch === location.hash);
+        if (i < 0) i = 0;
+        chapters.forEach((c, j) => c.hidden = j !== i);
+        document.title = chapters[i].querySelector('h1[id]').textContent.trim() + ' – Haris Potri';
+        for (const link of document.querySelectorAll('#chapters a')) {
+            if (link.hash === '#' + chapters[i].dataset.ch) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        }
+        for (const prev of prevLinks) {
+            prev.style.visibility = i > 0 ? 'visible' : 'hidden';
+            if (i > 0) prev.href = '#' + chapters[i - 1].dataset.ch;
+        }
+        for (const next of nextLinks) {
+            next.style.visibility = i < chapters.length - 1 ? 'visible' : 'hidden';
+            if (i < chapters.length - 1) next.href = '#' + chapters[i + 1].dataset.ch;
+        }
+        window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', showChapter);
+    showChapter();
+</script>
+
+<footer>
+    <p class="center">
+        <a href="../index.html">_semism_</a>
+        &nbsp;
+        <a href="https://shqipollog.com/">shqipollog</a>
+    </p>
 </footer>
+
+</body>
 
 </html>
