@@ -15,6 +15,8 @@
 #
 #   \                       <- a paragraph that is only a backslash is an empty line of space
 #
+#   * * *                   <- a paragraph that is only this is a centred scene break
+#
 #   **. . . _ _ _ . . .** {.center}
 #
 #   An English quote. {lang=en}
@@ -53,6 +55,8 @@ def inline(text):
 
 
 def paragraph(block):
+    if block.strip() == '* * *':
+        return '<p class="center">* * *</p>'
     attrs = []
     m = re.search(r'\s*\{([^{}]*)\}\s*$', block)
     if m:
